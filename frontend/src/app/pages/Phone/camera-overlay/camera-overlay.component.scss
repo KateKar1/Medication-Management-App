@@ -1,0 +1,24 @@
+.camera-overlay {
+  position: fixed;
+  inset: 0;
+  background: black;
+  z-index: 9999;
+}
+
+video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.close-scan {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+}

@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=ABeeZee&display=swap');
+
+/* basic layout */
+.login-container,
+.login-container * {
+  font-family: 'ABeeZee', sans-serif;
+}
+
+.login-container {
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(180deg, #96FFE7 13%, #2DD5FF 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 80px;
+  position: relative;
+}
+
+/* top bar */
+.top-bar {
+  width: 90%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.back-arrow {
+  width: 24px;
+  height: 24px;
+}
+
+/* title */
+.title {
+  width: 272px;
+  text-align: center;
+  color: #146C82;
+  font-size: 32px;
+  font-weight: 400;
+  margin-bottom: 40px;
+}
+
+/* input fields */
+.input-box {
+  width: 256px;
+  height: 38px;
+  background: #fff;
+  border: 1px solid #49C0C4;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  margin-bottom: 15px;
+}
+
+.input-box input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: #208FAB;
+}
+
+.input-box .icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* forgot password text */
+.forgot {
+  font-size: 14px;
+  color: #146C82;
+  margin-bottom: 20px;
+}
+
+/* login button */
+.login-btn {
+  width: 256px;
+  height: 38px;
+  background: #146C82;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+
+/* register section */
+.register-text {
+  font-size: 14px;
+  color: #146C82;
+}
+
+.register-link {
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}

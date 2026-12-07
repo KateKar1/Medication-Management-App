@@ -1,0 +1,76 @@
+<div class="add-medication-page">
+
+  <!-- header -->
+  <div class="top-header">
+    <button class="reports-btn" routerLink="/reports">
+      <img src="assets/icons/report-icon.png">
+    </button>
+  </div>
+
+  <h1 class="page-title">Add Medication</h1>
+  <p class="subtitle">You can search a medication<br>or use the camera</p>
+
+  <!-- search input -->
+  <div class="search-box">
+    <input
+      type="text"
+      placeholder="Search medication"
+      [(ngModel)]="searchTerm"
+      (input)="updateSuggestions()"
+    >
+    <button class="camera-btn" (click)="startScan()">
+      <img src="assets/icons/camera.png" alt="camera" />
+    </button>
+
+    <app-camera-overlay
+      *ngIf="scanning"
+      (scanned)="onBarcodeScanned($event)"
+      (closed)="scanning = false">
+    </app-camera-overlay>
+
+  </div>
+
+  <!-- suggestions -->
+  <ul class="suggestions" *ngIf="suggestions.length > 0">
+    <li *ngFor="let sug of suggestions" (click)="selectSuggestion(sug)">
+      {{ sug }}
+    </li>
+  </ul>
+
+  <!-- mode selection after selecting med-->
+  <div class="mode-selector fade-in" *ngIf="selectedMedication">
+
+    <p class="mode-title">
+      How would you like to set it up?
+    </p>
+
+    <div class="mode-buttons">
+      <button
+        [class.active]="mode === 'manual'"
+        (click)="mode = 'manual'">
+        Fill manually
+      </button>
+
+      <button
+        [class.active]="mode === 'import'"
+        (click)="mode = 'import'">
+        Use prescription instructions
+      </button>
+    </div>
+
+  </div>
+
+
+  <button class="next-btn" (click)="goNext()">Next →</button>
+
+  <!-- bottom nav -->
+  <div class="bottom-nav">
+    <button class="nav-btn center-btn" routerLink="/homepage">
+      <img src="assets/icons/logo.svg">
+    </button>
+    <button class="nav-btn" routerLink="/emergency-contacts">
+      <img src="assets/icons/phone.svg">
+    </button>
+  </div>
+
+</div>

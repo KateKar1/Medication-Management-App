@@ -1,0 +1,12 @@
+node_modules
+.git
+.env
+.env.*
+*.pem
+*.key
+logs
+dist
+.angular
+coverage
+.idea
+.vscode

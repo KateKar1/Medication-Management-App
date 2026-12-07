@@ -1,0 +1,152 @@
+<div class="reports-page">
+
+  <!-- top header -->
+  <div class="top-header">
+
+  </div>
+
+  <!-- header row -->
+  <div class="header-row">
+
+  </div>
+
+  <!-- report tabs -->
+  <div class="report-tabs">
+    <button [class.active]="currentView === 'daily'" (click)="switchView('daily')">Daily</button>
+    <button [class.active]="currentView === 'weekly'" (click)="switchView('weekly')">Weekly</button>
+    <button [class.active]="currentView === 'monthly'" (click)="switchView('monthly')">Monthly</button>
+  </div>
+
+  <!-- main content -->
+  <div class="report-content">
+
+    <!-- DAILY -->
+    <div *ngIf="currentView === 'daily'" class="report-section">
+      <h2>Today’s Adherence</h2>
+
+      <div class="progress-box">
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="adherencePercent"></div>
+        </div>
+        <p class="percent">{{ adherencePercent }}%</p>
+        <p class="summary">{{ adherenceText }}</p>
+      </div>
+
+      <!-- TAKEN -->
+      <ng-container *ngIf="hasTakenToday">
+      <h3 class="section-title success">Taken</h3>
+
+        <div class="dose-list">
+          <div
+            class="dose-item success"
+            *ngFor="let d of dailyDoses"
+            [hidden]="d.status !== 'taken'">
+
+            <div class="dose-left">
+              <p class="dose-name">{{ d.medicationName }}</p>
+              <p class="dose-time">{{ d.time }}</p>
+            </div>
+
+            <span class="dose-status success">Taken</span>
+          </div>
+        </div>
+      </ng-container>
+
+      <!-- POSTPONED -->
+      <ng-container *ngIf="hasPostponedToday">
+        <h3 class="section-title warning">Postponed</h3>
+
+        <div class="dose-list">
+          <div
+            class="dose-item warning"
+            *ngFor="let d of dailyDoses"
+            [hidden]="d.status !== 'postponed'">
+
+            <div class="dose-left">
+              <p class="dose-name">{{ d.medicationName }}</p>
+              <p class="dose-time">{{ d.time }}</p>
+            </div>
+
+            <span class="dose-status postponed">Postponed</span>
+          </div>
+        </div>
+      </ng-container>
+
+
+      <!-- MISSED -->
+      <ng-container *ngIf="hasMissedToday">
+
+      <h3 class="section-title danger">Missed</h3>
+
+        <div class="dose-list">
+          <div
+            class="dose-item"
+            *ngFor="let d of dailyDoses"
+            [hidden]="d.status !== 'missed'">
+
+            <div class="dose-left">
+              <p class="dose-name">{{ d.medicationName }}</p>
+              <p class="dose-time">{{ d.time }}</p>
+            </div>
+
+            <span class="dose-status missed">Missed</span>
+          </div>
+        </div>
+
+
+      </ng-container>
+    </div>
+
+
+    <!-- WEEKLY -->
+    <div *ngIf="currentView === 'weekly'" class="report-section">
+      <h2>Weekly Adherence</h2>
+
+      <div class="summary-card good">
+        <p class="summary-title">Good week 👍</p>
+        <p class="summary-text">You stayed consistent most days.</p>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 80%"></div>
+        </div>
+        <p class="percent">80%</p>
+      </div>
+    </div>
+
+    <!-- MONTHLY -->
+    <div *ngIf="currentView === 'monthly'" class="report-section monthly">
+      <h2>Monthly Adherence</h2>
+
+      <div class="summary-card neutral">
+        <p class="summary-title">Consistent month</p>
+        <p class="summary-text">You maintained a steady routine overall.</p>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 78%"></div>
+        </div>
+        <p class="percent">78%</p>
+      </div>
+    </div>
+
+  </div>
+
+    <!-- bottom nav -->
+  <div class="bottom-nav">
+    <button class="nav-btn" routerLink="/add-medication">
+      <img src="assets/icons/pillplus.svg" />
+    </button>
+
+    <button class="nav-btn center-btn" routerLink="/homepage">
+      <img src="assets/icons/logo.svg" />
+    </button>
+
+    <button class="nav-btn" routerLink="/emergency-contacts">
+      <img src="assets/icons/phone.svg" />
+    </button>
+  </div>
+
+</div>

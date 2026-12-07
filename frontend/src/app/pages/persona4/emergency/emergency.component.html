@@ -1,0 +1,43 @@
+<div class="watch-page">
+  <div class="watch-frame">
+    <div class="emergency" [ngClass]="containerClasses">
+      <!-- Header  -->
+      <div class="header" *ngIf="state !== 'notified'">
+        <div class="title">Emergency</div>
+        <div class="subtitle">Hold to notify</div>
+      </div>
+
+      <!-- main button -->
+      <button
+        type="button"
+        class="panic"
+        (mousedown)="onPressStart()"
+        (mouseup)="onPressEnd()"
+        (mouseleave)="onPressEnd()"
+        (touchstart)="onPressStart()"
+        (touchend)="onPressEnd()"
+        (touchcancel)="onPressEnd()"
+        [attr.aria-label]="state === 'holding' ? 'Holding emergency button' : 'Emergency button'"
+      >
+        <span class="panic__surface">
+          <span class="panic__label" *ngIf="state === 'default'">Hold</span>
+          <span class="panic__meta" *ngIf="state === 'default'">3 seconds</span>
+
+          <span class="panic__count" *ngIf="state === 'holding'">{{ countdown }}</span>
+          <span class="panic__meta" *ngIf="state === 'holding'">Keep holding</span>
+        </span>
+      </button>
+
+      <!-- Notified -->
+      <div class="done" *ngIf="state === 'notified'">
+        <div class="done__icon">
+          <span class="done__check"></span>
+        </div>
+
+        <div class="done__name">Nick</div>
+        <div class="done__status">Notified</div>
+        <div class="done__sub">Help request sent</div>
+      </div>
+    </div>
+  </div>
+</div>

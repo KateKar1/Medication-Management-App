@@ -1,0 +1,17 @@
+
+.mobile-wrapper {
+  width: 390px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: white;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 0 30px rgba(0,0,0,0.15);
+}
+
+@media (max-width: 420px) {
+  .mobile-wrapper {
+    width: 100%;
+    box-shadow: none;
+  }
+}

@@ -1,0 +1,108 @@
+* {
+  font-family: 'ABeeZee', sans-serif !important;
+}
+
+/* main container */
+.register-container {
+  width: 100%;
+  height: 100vh;
+  padding: 40px 20px;
+  background: linear-gradient(180deg, #96FFE7 13%, #2DD5FF 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* top bar */
+.top-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.back-arrow {
+  width: 24px;
+  height: 24px;
+}
+
+/* title */
+.title {
+  width: 270px;
+  text-align: center;
+  color: #146C82;
+  font-size: 32px;
+  font-weight: 400;
+  margin-bottom: 30px;
+}
+
+/* input boxes */
+.input-box {
+  width: 256px;
+  height: 38px;
+  background: #fff;
+  border: 1px solid #49C0C4;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  margin: 0 auto 12px;
+}
+
+.input-box input {
+  flex: 1;
+  border: none;
+  outline: none;
+  color: #208FAB;
+  font-size: 14px;
+}
+
+.input-box .icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* emergency prompt */
+.emergency-row {
+  width: 256px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 15px auto 20px;
+  color: #146C82;
+  font-size: 14px;
+}
+
+.emergency-row .info-icon,
+.emergency-row .arrow-right {
+  width: 20px;
+  height: 20px;
+}
+
+/* register button */
+.register-btn {
+  width: 256px;
+  height: 38px;
+  background: #146C82;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  margin: 0 auto 15px;
+  display: block;
+  cursor: pointer;
+}
+
+/* login link */
+.login-text {
+  text-align: center;
+  color: #146C82;
+  font-size: 14px;
+}
+
+.login-link {
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}

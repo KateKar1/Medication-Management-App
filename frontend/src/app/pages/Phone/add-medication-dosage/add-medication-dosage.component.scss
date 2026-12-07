@@ -1,0 +1,130 @@
+:host {
+  font-family: 'ABeeZee', sans-serif;
+}
+
+/* PAGE */
+.wizard-page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+
+/* HEADER */
+.wizard-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: #146C82;
+  cursor: pointer;
+}
+
+.wizard-header h1 {
+  font-size: 26px;
+  font-weight: 500;
+  color: #146C82;
+  margin: 0;
+}
+
+/* CONTENT */
+.wizard-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+}
+
+/* LABEL */
+.label {
+  font-size: 20px;
+  color: #146C82;
+}
+
+/* DOSAGE */
+.dosage-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dosage-row input {
+  width: 80px;
+  height: 44px;
+  border-radius: 14px;
+  border: none;
+  background: #EAFBFF;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: #146C82;
+  outline: none;
+}
+
+/* UNIT SELECTOR */
+.unit-selector {
+  display: flex;
+  gap: 6px;
+}
+
+.unit-selector button {
+  padding: 10px 16px;
+  border-radius: 22px;
+  border: none;
+  background: #EAFBFF;
+  color: #146C82;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.unit-selector button.active {
+  background: #146C82;
+  color: white;
+}
+
+/* NOTES */
+.note-chips {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.note-chips button {
+  padding: 10px 16px;
+  border-radius: 22px;
+  border: none;
+  background: #F3F4F4;
+  color: #146C82;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.note-chips button.active {
+  background: #146C82;
+  color: white;
+}
+
+/* NEXT BUTTON */
+.next-btn {
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto 10px;
+
+  background: #146C82;
+  color: white;
+  border: none;
+
+  font-size: 18px;
+  padding: 16px;
+  border-radius: 30px;
+
+  cursor: pointer;
+}

@@ -1,0 +1,112 @@
+<div class="persona3-screen">
+  <div class="persona3-inner">
+
+    <!-- HEADER / HERO -->
+    <div class="hero-row">
+      <div class="profilepic"></div>
+
+      <div class="hero-text">
+        <div class="greeting">
+          Hi, <br />
+          Sofia!
+        </div>
+
+        <div class="subtitle">
+          You can talk to me about your medicine.
+        </div>
+      </div>
+    </div>
+
+    <!-- NEXT DOSE CARD -->
+    <div class="next-dose-card">
+      <div class="next-dose-label">Your next dose</div>
+
+      <div class="next-dose-time-row">
+        <div class="next-dose-time">{{ nextDoseTime }}</div>
+        <div class="next-dose-type">{{ nextDoseLabel }}</div>
+      </div>
+
+      <div class="next-dose-details">
+        <div class="dose-medicine">
+          <div class="pill-icon"></div>
+          <div class="dose-text">
+            <div class="dose-name">{{ medicineName }}</div>
+            <div class="dose-amount">{{ medicineAmount }}</div>
+          </div>
+        </div>
+
+        <div class="dose-status">
+          <span class="status-dot"></span>
+          <span>Today’s medicine plan</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- HELP TEXT / SAMPLE PHRASES -->
+    <div class="helper-card">
+      <div class="helper-title">What can I say?</div>
+
+      <div class="helper-badges">
+        <div class="helper-badge" *ngFor="let phrase of samplePhrases">
+          “{{ phrase }}”
+        </div>
+      </div>
+
+      <div class="helper-note">
+        Sofia can just <strong>tap the microphone</strong> and speak.
+      </div>
+    </div>  <!-- ✅ close helper-card here -->
+
+    <!-- BIG MICROPHONE + CONVERSATION -->
+    <div class="voice-area">
+      <button
+        class="mic-button"
+        [class.mic-button--listening]="listening"
+        (click)="toggleListening()"
+        type="button"
+      >
+        <div class="mic-inner">
+          <span class="mic-icon"></span>
+        </div>
+      </button>
+
+      <div class="voice-caption">
+        {{ listening ? 'Listening… speak now' : 'Tap and say what you need' }}
+      </div>
+
+      <!-- Conversation log (scrollable) -->
+      <div class="conversation" *ngIf="messages.length">
+        <div
+          *ngFor="let m of messages"
+          [ngClass]="{
+            'conversation__row': true,
+            'conversation__row--user': m.from === 'user',
+            'conversation__row--medi': m.from === 'medi'
+          }"
+        >
+          <div class="conversation__label">
+            {{ m.from === 'user' ? 'You' : 'Medi' }}
+          </div>
+          <div class="conversation__bubble">
+            {{ m.text }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PARENT STRIP -->
+    <div class="parent-strip">
+      <div class="parent-strip-text">
+        Voice mode is on. Parents can review Sofia’s doses in the report.
+      </div>
+      <button
+        class="parent-strip-button"
+        routerLink="/persona1/report"
+        type="button"
+      >
+        Open report
+      </button>
+    </div>
+
+  </div>
+</div>

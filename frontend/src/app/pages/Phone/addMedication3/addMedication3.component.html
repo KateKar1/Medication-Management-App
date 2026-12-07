@@ -1,0 +1,50 @@
+<div class="add-medication-page">
+
+  <!-- header -->
+  <div class="top-header">
+    <button class="reports-btn" routerLink="/reports">
+      <img src="assets/icons/report-icon.png">
+    </button>
+  </div>
+
+  <h1 class="page-title">Confirmation</h1>
+  <p class="subtitle">Here is your schedule</p>
+
+  <div class="summary-box">
+    <p><strong>Medication:</strong> {{ medName }}</p>
+
+    <p>
+      <strong>Days:</strong>
+      <span *ngIf="scheduleType === 'everyday'">
+        Every day
+      </span>
+      <span *ngIf="scheduleType === 'custom'">
+        {{ customDays.join(', ') }}
+      </span>
+    </p>
+
+    <p>
+      <strong>Times per day:</strong> {{ reminderTimes.length }}
+    </p>
+
+    <p><strong>Reminder times:</strong></p>
+    <ul>
+      <li *ngFor="let t of reminderTimes">{{ t }}</li>
+    </ul>
+  </div>
+
+  <!-- action buttons -->
+  <button class="next-btn" (click)="confirm()">Confirm</button>
+  <button class="edit-btn" (click)="goBack()">Edit</button>
+
+  <!-- bottom nav -->
+  <nav class="bottom-nav">
+    <button class="nav-btn center-btn" routerLink="/homepage">
+      <img src="assets/icons/logo.svg" alt="logo" />
+    </button>
+    <button class="nav-btn" routerLink="/emergency-contacts">
+      <img src="assets/icons/phone.svg" alt="phone" />
+    </button>
+  </nav>
+
+</div>

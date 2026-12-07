@@ -1,0 +1,87 @@
+<div class="phone-frame">
+
+  <!-- HEADER -->
+  <div
+    class="top-header"
+  >
+    <button class="reports-btn" routerLink="/reports">
+      <img src="assets/icons/report-icon.png">
+    </button>
+  </div>
+
+  <h1 class="em-title">Emergency <br />contacts</h1>
+
+  <p class="contact-name">
+    {{ visibleContacts[1].name }}
+  </p>
+
+  <!-- AVATARS -->
+  <div class="avatar-viewport">
+    <div class="avatar-row">
+      <div
+        class="small-avatar"
+        *ngFor="let contact of visibleContacts; let i = index"
+        [class.active]="i === 1"
+        [class.danger]="i === 1 && lastStatusType === 'danger'"
+        [class.success]="i === 1 && lastStatusType === 'success'"
+        (click)="setActiveFromVisible(i)"
+      >
+        <img [src]="contact.avatar" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="contact-boxes">
+
+    <button class="contact-card success" (click)="sendStatus('taken')">
+      <p>Medication taken<br>on schedule</p>
+    </button>
+
+    <button class="contact-card neutral" (click)="sendStatus('postponed')">
+      <p>Medication postponed</p>
+    </button>
+
+    <button class="contact-card danger" (click)="sendStatus('missed')">
+      <p>Medication missed</p>
+    </button>
+
+    <button
+      class="contact-card summary"
+      [class.success]="dailyStatus === 'calm'"
+      [class.neutral]="dailyStatus === 'warning'"
+      [class.danger]="dailyStatus === 'critical'"
+      (click)="sendStatus('summary')"
+    >
+      <p>{{ completionButtonLabel }}</p>
+    </button>
+
+
+    <button
+      class="contact-card alert"
+      [class.critical]="dailyStatus === 'critical'"
+      [class.warning]="dailyStatus === 'warning'"
+      [class.calm]="dailyStatus === 'calm'"
+      (click)="alertContact()"
+    >
+      <p>Alert {{ visibleContacts[1].name }}</p>
+    </button>
+
+  </div>
+
+  <!-- FEEDBACK -->
+  <div class="inline-status">
+    {{ lastActionMessage }}
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom-nav">
+    <button class="nav-btn" routerLink="/add-medication">
+      <img src="assets/icons/pillplus.svg">
+    </button>
+    <button class="nav-btn center-btn" routerLink="/homepage">
+      <img src="assets/icons/logo.svg">
+    </button>
+  </div>
+
+</div>

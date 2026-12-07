@@ -1,0 +1,26 @@
+<!-- Hidden camera element -->
+<video #videoEl class="safety-video" playsinline muted></video>
+
+<!-- Check-in modal (sticky until user presses I’m OK) -->
+<div class="checkin-overlay" *ngIf="(vm$ | async) as vm">
+  <div class="checkin-modal" *ngIf="vm.countdownActive" (click)="$event.stopPropagation()">
+    <div class="modal-title">Are you OK?</div>
+
+    <div class="modal-subtitle">
+      We detected a possible fall.
+    </div>
+
+    <div class="countdown" *ngIf="vm.countdownLeft > 0">
+      Alerting in <strong>{{ vm.countdownLeft }}s</strong>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn--primary" type="button" (click)="imOkay()">I’m OK</button>
+      <button class="btn btn--danger" type="button" (click)="sendAlertNow()">Send alert now</button>
+    </div>
+
+    <div class="modal-note" *ngIf="vm.errorText">
+      {{ vm.errorText }}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,34 @@
+<div class="watch-page">
+  <div class="watch-frame">
+
+    <!-- Date strip -->
+    <div class="date-strip" #dateStrip>
+      <div
+        class="day-card" routerLink="/medlist"
+        *ngFor="let d of days; let i = index"
+        [ngClass]="{
+          'day-card--active': i === activeIndex,
+          'day-card--side': i !== activeIndex,
+          'day-card--yesterday': i === 0
+        }"
+      >
+        <div
+          class="day-number"
+          [class.day-number--big]="i === activeIndex"
+        >
+          {{ d.dayNumber }}
+        </div>
+
+        <div
+          class="day-label"
+          [class.day-label--active]="i === activeIndex"
+        >
+          {{ d.label }}
+        </div>
+      </div>
+    </div>
+
+  <!-- Right gradient overlay -->
+    <div class="right-gradient">  </div>
+  </div>
+</div>

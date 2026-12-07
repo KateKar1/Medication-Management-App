@@ -1,0 +1,371 @@
+
+
+<div class="persona1-screen">
+  <!-- ========== TOP BAR ========== -->
+  <header class="top-bar">
+    <div class="profile-block">
+      <div class="profilepic"></div>
+      <div class="heyuser">
+        Hey,<br />
+        Eleni Papadaki!
+      </div>
+    </div>
+
+    <div class="time-day">
+     <div class="time">{{ currentTime }}</div>
+     <div class="day">{{ currentDayLabel }}</div>
+    </div>
+  </header>
+
+  <!-- ========== MAIN CONTACTS LAYOUT ========== -->
+  <main class="contacts-layout">
+    <!-- LEFT NAV -->
+    <aside class="contacts-nav">
+      <h2>Contacts</h2>
+      <p class="nav-intro">Choose who you want to notify or interact with.</p>
+
+      <button
+        class="nav-pill"
+        [ngClass]="{ 'nav-pill--active': activeTab === 'care' }"
+        (click)="selectTab('care')"
+      >
+        <span class="nav-pill-title">Care circle</span>
+        <span class="nav-pill-desc">Friends &amp; family you trust</span>
+      </button>
+
+      <button
+        class="nav-pill"
+        [ngClass]="{ 'nav-pill--active': activeTab === 'doctors' }"
+        (click)="selectTab('doctors')"
+      >
+        <span class="nav-pill-title">Doctors</span>
+        <span class="nav-pill-desc">Appointments &amp; prescriptions</span>
+      </button>
+
+      <button
+        class="nav-pill"
+        [ngClass]="{ 'nav-pill--active': activeTab === 'pharmacies' }"
+        (click)="selectTab('pharmacies')"
+      >
+        <span class="nav-pill-title">Pharmacies</span>
+        <span class="nav-pill-desc">Refill your medication</span>
+      </button>
+    </aside>
+
+    <!-- CENTER: MAIN PANEL -->
+    <section class="contacts-main">
+      <div class="contacts-main-header">
+        <h1 id="contacts-main-title">{{ mainTitle }}</h1>
+
+        <div class="header-actions" *ngIf="activeTab !== 'pharmacies'">
+          <button class="header-btn" type="button" (click)="openEditContacts()">
+            Edit contacts
+          </button>
+        </div>
+      </div>
+
+      <!-- PANEL 1: CARE CIRCLE -->
+      <div class="tab-panel" [ngClass]="{ 'tab-panel--active': activeTab === 'care' }">
+        <div class="care-card">
+          <div
+            class="care-hero"
+            tabindex="0"
+            (keydown)="onHeroKeydown($event)"
+            (wheel)="onWheel($event)"
+            aria-label="Emergency contacts carousel"
+          >
+            <div class="care-halo"></div>
+
+            <div
+              class="care-carousel-wrap"
+              #carouselWrap
+              (touchstart)="onTouchStart($event)"
+              (touchmove)="onTouchMove($event)"
+              (touchend)="onTouchEnd()"
+              (mousedown)="onMouseDown($event)"
+              (mousemove)="onMouseMove($event)"
+              (mouseup)="onMouseUp()"
+              (mouseleave)="onMouseUp()"
+              aria-label="All emergency contacts"
+            >
+              <div
+                class="care-carousel-row"
+                [class.care-carousel-row--dragging]="isDragging"
+                [style.transform]="'translate3d(' + translateX + 'px, 0, 0)'"
+              >
+                <div
+                  class="care-carousel-slot"
+                  *ngFor="let c of emergencyContacts; let i = index"
+                  #carouselItem
+                >
+                  <button
+                    type="button"
+                    class="care-carousel-avatar"
+                    [style.backgroundImage]="'url(' + c.avatarUrl + ')'"
+                    [ngStyle]="getCarouselAvatarStyle(i)"
+                    (click)="selectByTapIndex(i)"
+                    [attr.aria-label]="'Select ' + c.name"
+                  ></button>
+                </div>
+              </div>
+            </div>
+
+            <h2 class="care-name">{{ currentContact.name }}</h2>
+            <p class="care-swipe-hint">Swipe to change contact</p>
+          </div>
+
+          <div class="status-grid">
+            <button class="status-pill" (click)="sendStatus('taken')">
+              Medication taken on schedule! 💊
+            </button>
+
+            <button class="status-pill" (click)="sendStatus('postponed')">
+              Medication postponed! ⏰
+            </button>
+
+            <button class="status-pill" (click)="sendStatus('missed')">
+              Medication missed! ❌
+            </button>
+
+            <button class="status-pill" (click)="sendStatus('done')">
+              All doses done for today! ✔️
+            </button>
+          </div>
+
+          <button class="alert-button alert-button--urgent" (click)="sendAlert()">
+            🚨 Send SOS alert to {{ currentContact.name }}
+          </button>
+
+          <div
+            class="sent-banner"
+            *ngIf="sentMessageText && sentMessageKind === 'status'"
+            role="status"
+            aria-live="polite"
+          >
+            <div class="sent-title">Message sent</div>
+            <div class="sent-body">{{ sentMessageText }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 2: DOCTORS -->
+      <div class="tab-panel" [ngClass]="{ 'tab-panel--active': activeTab === 'doctors' }">
+        <div class="doctors-panel">
+          <h2>Your doctors</h2>
+          <p class="panel-intro">
+            See upcoming appointments, share your medication report, and ask
+            questions about your treatment plan.
+          </p>
+
+          <div class="panel-card" *ngFor="let d of doctors">
+            <div class="panel-avatar panel-avatar--doctor"></div>
+            <div class="panel-text">
+              <h3>{{ d.name }}</h3>
+              <p>{{ d.specialty }} • Next appointment: {{ d.nextAppointment }}</p>
+            </div>
+
+            <button class="panel-btn" type="button" [routerLink]="['/persona1/doctors', d.id]">
+              Open contact
+            </button>
+          </div>
+
+          <div class="empty-hint" *ngIf="doctors.length === 0">
+            No doctors added yet. Use “Edit contacts” to add one from your phone contacts.
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 3: PHARMACIES -->
+      <div class="tab-panel" [ngClass]="{ 'tab-panel--active': activeTab === 'pharmacies' }">
+        <div class="pharm-panel">
+          <h2>Your pharmacies</h2>
+          <p class="panel-intro">
+            Send a refill request for your current prescriptions and check
+            pickup or delivery options.
+          </p>
+
+          <!-- SCROLL WRAP (shows up to 2 cards before scroll) -->
+          <div class="two-cards-scroll">
+            <div class="panel-card" *ngFor="let p of yourPharmacies">
+              <div class="panel-avatar panel-avatar--pharmacy" [style.backgroundImage]="p.avatarUrl ? 'url(' + p.avatarUrl + ')' : 'url(/assets/icons/pharmacy.png)'"></div>
+              <div class="panel-text">
+                <h3>{{ p.name }}</h3>
+                <p>{{ p.details }}</p>
+              </div>
+
+              <!-- IMPORTANT FIX: route includes pharmacy id -->
+              <button class="panel-btn" type="button" [routerLink]="['/persona1/pharmacy', p.id]">
+                Open
+              </button>
+            </div>
+          </div>
+
+          <div class="empty-hint" *ngIf="yourPharmacies.length === 0">
+            No pharmacies selected yet. Choose one from “Pharmacies near me”.
+          </div>
+
+          <div class="section-divider"></div>
+
+          <h3 class="section-title">Pharmacies near me</h3>
+          <p class="panel-intro">Select one to add it to “Your pharmacies”.</p>
+
+          <!-- SCROLL WRAP (shows up to 2 cards before scroll) -->
+          <div class="two-cards-scroll two-cards-scroll--nearby">
+            <div class="nearby-card" *ngFor="let np of nearbyPharmacies">
+              <div class="nearby-left">
+                <div class="panel-avatar panel-avatar--pharmacy" [style.backgroundImage]="np.avatarUrl ? 'url(' + np.avatarUrl + ')' : 'url(/assets/icons/pharmacy.png)'"></div>
+                <div class="panel-text">
+                  <h3>{{ np.name }}</h3>
+                  <p>{{ np.distance }} • {{ np.hours }}</p>
+                </div>
+              </div>
+
+              <button class="nearby-add-btn" type="button" (click)="addNearbyPharmacy(np.id)">
+                Add
+              </button>
+            </div>
+
+            <div class="empty-hint" *ngIf="nearbyPharmacies.length === 0">
+              No more nearby pharmacies to add.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BACK BUTTON -->
+    <button class="back-button" routerLink="/persona1" aria-label="Go back"></button>
+  </main>
+</div>
+
+<!-- SOS MODAL -->
+<div
+  class="sos-overlay"
+  *ngIf="sosOpen"
+  (click)="closeSos()"
+  role="dialog"
+  aria-modal="true"
+  aria-label="SOS alert confirmation"
+>
+  <div class="sos-modal" (click)="$event.stopPropagation()">
+    <div class="sos-badge">SOS</div>
+    <div class="sos-title">Alert sent</div>
+
+    <div class="sos-body">
+      <div class="sos-line">
+        <strong>{{ currentContact.name }}</strong> has been notified and asked to check on you.
+      </div>
+      <div class="sos-line">
+        If this is life-threatening, call local emergency services now.
+      </div>
+    </div>
+
+    <button class="sos-close-btn" type="button" (click)="closeSos()">Close</button>
+  </div>
+</div>
+
+<!-- EDIT CONTACTS MODAL (SCROLLABLE) -->
+<div
+  class="add-overlay"
+  *ngIf="editOpen"
+  (click)="closeEditContacts()"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Edit contacts"
+>
+  <div class="add-modal" (click)="$event.stopPropagation()">
+    <div class="add-header">
+      <div class="add-title">Edit contacts</div>
+      <button class="add-close" type="button" (click)="closeEditContacts()" aria-label="Close">
+        ✕
+      </button>
+    </div>
+
+    <div class="add-subtitle">
+      Manage who appears in your care circle and doctors list.
+    </div>
+
+    <div class="add-search">
+      <input
+        type="text"
+        class="add-input"
+        placeholder="Search contacts to add…"
+        [value]="editQuery"
+        (input)="onEditInput($event)"
+        aria-label="Search contacts"
+      />
+    </div>
+
+    <div class="edit-scroll">
+      <h3 class="edit-section-title">Available contacts</h3>
+      <p class="edit-section-desc">
+        These contacts are not yet in your care circle or doctors list.
+      </p>
+
+      <div class="add-list">
+        <div class="add-card" *ngFor="let c of filteredAvailableContacts">
+          <div class="add-left">
+            <div class="add-avatar" [style.backgroundImage]="'url(' + c.avatarUrl + ')'"></div>
+            <div class="add-meta">
+              <div class="add-name">
+                {{ c.name }}
+                <span class="role-chip" *ngIf="c.isDoctor">Doctor</span>
+              </div>
+              <div class="add-phone">{{ c.phone }}</div>
+              <div class="add-desc">
+                {{ c.isDoctor ? (c.specialty || 'Medical professional') : 'Care circle contact' }}
+              </div>
+            </div>
+          </div>
+
+          <button class="add-action" type="button" (click)="addContactFromAvailable(c.id)">
+            Add
+          </button>
+        </div>
+
+        <div class="empty-hint" *ngIf="filteredAvailableContacts.length === 0">
+          No contacts available to add.
+        </div>
+      </div>
+
+      <h3 class="edit-section-title">Your contacts</h3>
+      <p class="edit-section-desc">
+        These contacts are currently active. You can remove them here.
+      </p>
+
+      <div class="add-list">
+        <div class="add-card" *ngFor="let c of emergencyContacts">
+          <div class="add-left">
+            <div class="add-avatar" [style.backgroundImage]="'url(' + c.avatarUrl + ')'"></div>
+            <div class="add-meta">
+              <div class="add-name">{{ c.name }}</div>
+              <div class="add-desc">Care circle contact</div>
+            </div>
+          </div>
+
+          <button class="remove-action" type="button" (click)="removeCareContact(c.id)">
+            Remove
+          </button>
+        </div>
+
+        <div class="add-card" *ngFor="let d of doctors">
+          <div class="add-left">
+            <div class="add-avatar add-avatar--doctor"></div>
+            <div class="add-meta">
+              <div class="add-name">{{ d.name }}</div>
+              <div class="add-desc">{{ d.specialty }}</div>
+            </div>
+          </div>
+
+          <button class="remove-action" type="button" (click)="removeDoctorContact(d.id)">
+            Remove
+          </button>
+        </div>
+
+        <div class="empty-hint" *ngIf="emergencyContacts.length === 0 && doctors.length === 0">
+          You haven’t added any contacts yet.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

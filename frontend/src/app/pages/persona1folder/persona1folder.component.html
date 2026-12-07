@@ -1,0 +1,58 @@
+<router-outlet></router-outlet>
+
+<!-- Hidden camera element  -->
+<video #videoEl class="safety-video" playsinline muted></video>
+
+<!-- Sticky check-in overlay -->
+<ng-container *ngIf="(vm$ | async) as vm">
+  <div class="checkin-overlay" *ngIf="vm.countdownActive">
+    <div class="checkin-modal" (click)="$event.stopPropagation()">
+      <div class="modal-title">Are you OK?</div>
+
+      <!-- Subtitle switches after alert is sent -->
+      <div class="modal-subtitle" *ngIf="!vm.alertSent">
+        We detected a possible fall or no movement.
+      </div>
+
+      <div class="modal-subtitle" *ngIf="vm.alertSent">
+        An alert was sent. You can now notify contacts you’re OK.
+      </div>
+
+      <!-- Countdown only before alert -->
+      <div class="countdown" *ngIf="!vm.alertSent && vm.countdownLeft > 0">
+        Alerting in <strong>{{ vm.countdownLeft }}s</strong>
+      </div>
+
+      <!-- BEFORE ALERT -->
+      <div class="modal-actions" *ngIf="!vm.alertSent">
+        <button class="btn btn--primary" type="button" (click)="imOkayBeforeAlert()">
+          I’m OK
+        </button>
+        <button class="btn btn--danger" type="button" (click)="sendAlertNow()">
+          Send alert now
+        </button>
+      </div>
+
+      <!-- AFTER ALERT -->
+      <div class="modal-actions" *ngIf="vm.alertSent">
+        <button
+          class="btn btn--primary"
+          type="button"
+          (click)="imOkayAfterAlert()"
+          [disabled]="vm.contactsOkSent"
+        >
+          {{ vm.contactsOkSent ? 'Contacts notified' : 'I’m OK' }}
+        </button>
+
+        <button class="btn btn--neutral" type="button" (click)="closePopup()">
+          Close
+        </button>
+      </div>
+
+      <!-- Notes -->
+      <div class="modal-note" *ngIf="vm.errorText">
+        {{ vm.errorText }}
+      </div>
+    </div>
+  </div>
+</ng-container>

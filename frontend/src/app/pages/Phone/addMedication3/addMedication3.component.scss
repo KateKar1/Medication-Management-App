@@ -1,0 +1,160 @@
+* {
+  font-family: 'ABeeZee', sans-serif !important;
+}
+
+/* layout */
+.add-medication-page {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 140px;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* header bar */
+.top-header {
+  width: 100%;
+  height: 61px;
+  border-radius: 0 0 20px 20px;
+  background: linear-gradient(90deg, #83F2DA 0%, #2198B3 100%);
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-right: 15px;
+}
+
+.reports-btn {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.reports-btn {
+  margin-right: 10px;
+}
+
+.reports-btn img {
+  width: 22px;
+  height: 22px;
+}
+
+/* titles */
+.page-title {
+  color: #146C82;
+  font-size: 32px;
+  font-weight: 400;
+  margin-top: 10px;
+}
+.subtitle {
+  color: rgba(70, 71, 71, 0.85);
+  font-size: 18px;
+  margin: 10px 0 25px;
+}
+
+/* summary */
+.summary-box {
+  width: 90%;
+  background: #f3f4f4;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.10);
+  text-align: left;
+  margin-bottom: 20px;
+}
+.med-name {
+  font-size: 22px;
+  color: #146C82;
+  margin-bottom: 15px;
+}
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.label {
+  font-weight: 600;
+  color: #464747;
+}
+.value {
+  color: #146C82;
+}
+.times-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.times-list li {
+  margin-left: 0;
+}
+
+/* buttons */
+.actions {
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+.next-btn,
+.edit-btn {
+  width: 200px;
+  padding: 12px 20px;
+  border-radius: 25px;
+  font-size: 18px;
+  cursor: pointer;
+  border: none;
+  margin-bottom: 10px;
+}
+.next-btn {
+  background: #146C82;
+  color: white;
+}
+.edit-btn {
+  background: white;
+  border: 2px solid #146C82;
+  color: #146C82;
+}
+
+/* footer nav */
+.bottom-nav {
+  width: 100%;
+  height: 61px;
+  background: linear-gradient(90deg, #7EEDD8 0%, #259CB5 100%);
+  box-shadow: 0 -6px 10px rgba(0,0,0,0.1);
+  border-radius: 20px 20px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 70px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+.nav-btn {
+  background: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.center-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 3px solid white;
+  background: white;
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+}

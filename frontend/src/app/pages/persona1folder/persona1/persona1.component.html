@@ -1,0 +1,206 @@
+<div class="persona1-screen">
+
+  <!-- PROFILE + GREETING -->
+  <div class="profilepic"></div>
+
+  <div class="heyuser">
+    Hey,<br />
+    Eleni Papadaki!
+  </div>
+
+  <!-- DAY + TIME (dynamic) -->
+  <div class="day">
+    <div class="day-line1">{{ currentDayLine1 }}</div>
+    <div class="day-line2">{{ currentDayLine2 }}</div>
+  </div>
+
+  <div class="time">
+    {{ currentTime }}
+  </div>
+
+  <!-- CALENDAR STRIP (dynamic 7 days from today) -->
+  <div class="calendar">
+    <div
+      class="calendarbox"
+      *ngFor="let c of calendarDays"
+      [ngClass]="{ 'calendarbox--today': c.isToday }"
+    >
+      <div>{{ c.dayNumber }}</div>
+      <small>{{ c.weekdayShort }}</small>
+    </div>
+  </div>
+
+  <!-- MAIN REMINDER TEXT -->
+  <div class="reminder" *ngIf="nextMedication">
+    Your next dose is at {{ nextMedication.time }}
+  </div>
+  <div class="reminder" *ngIf="!nextMedication">
+    You have no more doses scheduled for today
+  </div>
+
+  <!-- UPCOMING MEDICATION ROW -->
+  <div class="dosemessage" *ngIf="nextMedication">
+    <span>{{ nextMedication.time }}</span>
+    <span>Upcoming medication</span>
+  </div>
+
+  <!-- SCROLLABLE PILL LIST -->
+  <div class="dose-section">
+    <div class="dose-list">
+      <ng-container *ngFor="let med of medications">
+        <div
+          class="dose-card"
+          *ngIf="med.status !== 'taken' && med.status !== 'missed'"
+          [ngClass]="{
+            'dose-card--next': med.isNext,
+            'dose-card--later': !med.isNext,
+            'dose-card--removing': med.removing
+          }"
+        >
+          <div class="med-time-label">
+            {{ med.time }}
+          </div>
+
+          <div class="pillcontainer">
+            <div class="pillinfo">
+              <span class="pillnumber">{{ med.pills }}</span>
+
+              <div class="pillgraphic">
+                <div class="pillgraphicshape"></div>
+              </div>
+            </div>
+
+            <div class="pillname">{{ med.name }}</div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+
+  <!-- ACTIONS FOR CURRENT (NEXT) DOSE ONLY -->
+  <div class="dose-actions-wrapper" *ngIf="nextMedication">
+    <div class="current-med-label">
+      Acting on: <strong>{{ nextMedication.time }}</strong> ·
+      <span>{{ nextMedication.name }}</span>
+    </div>
+
+    <div class="dose-actions">
+      <button type="button" class="dose-action postpone" (click)="onPostponeClick()">
+        <div class="postponeicon"></div>
+      </button>
+
+      <button type="button" class="dose-action confirm" (click)="onConfirm()">
+        <div class="confirmicon"></div>
+      </button>
+    </div>
+
+    <div class="dose-actions-labels">
+      <span class="postpone-label">Postpone</span>
+      <span class="confirm-label">Confirm</span>
+    </div>
+  </div>
+
+  <!-- Medication report button -->
+  <div class="report" routerLink="/persona1/report">
+    <p>medication<br />report</p>
+    <div class="reporticon"></div>
+  </div>
+
+  <!-- Contacts button -->
+  <div class="contacts" routerLink="/persona1/contacts">
+    <p>contacts</p>
+    <div class="contactsicon"></div>
+  </div>
+
+  <!-- SMALL: Safety monitor floating button bottom-right -->
+  <button
+    type="button"
+    class="safety-fab"
+    (click)="openSafety()"
+    [attr.aria-label]="safetyEnabled ? 'Safety monitor enabled' : 'Safety monitor off'"
+    [class.safety-fab--on]="safetyEnabled"
+  >
+    Safety monitor
+  </button>
+
+  <!-- POSTPONE OVERLAY (MODAL) -->
+  <div class="postpone-overlay" *ngIf="showPostponePanel" (click)="closePostponePanel()">
+    <div class="postpone-panel" (click)="$event.stopPropagation()">
+      <p>Remind me again in:</p>
+
+      <div class="postpone-options">
+        <button type="button" (click)="postpone(5)">5 min</button>
+        <button type="button" (click)="postpone(15)">15 min</button>
+        <button type="button" (click)="postpone(20)">20 min</button>
+      </div>
+
+      <div class="postpone-footer">
+        <button type="button" class="miss-button" (click)="miss()">
+          Miss medication
+        </button>
+        <button type="button" class="close-panel" (click)="closePostponePanel()">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAFETY SETTINGS MODAL -->
+  <div class="safety-settings-overlay" *ngIf="safetyModalOpen" (click)="closeSafety()">
+    <div class="safety-settings-modal" (click)="$event.stopPropagation()">
+      <div class="safety-settings-title">Safety monitor</div>
+      <div class="safety-settings-subtitle">
+        When enabled, the app can use the camera to detect possible falls.
+        If a possible fall is detected, it will show a check-in screen.
+      </div>
+
+      <div class="safety-settings-box">
+        <div class="safety-settings-row">
+          <div class="safety-settings-label">Status</div>
+          <div class="safety-settings-value" [ngClass]="{ 'on': safetyEnabled }">
+            {{ safetyEnabled ? 'Enabled' : 'Off' }}
+          </div>
+        </div>
+
+        <div class="safety-settings-row">
+          <div class="safety-settings-label">Camera</div>
+          <div class="safety-settings-value">
+            You may be prompted for permission by your browser if it is not already granted.
+          </div>
+        </div>
+      </div>
+
+      <div class="safety-settings-actions">
+        <!-- If OFF: show Enable -->
+        <button
+          *ngIf="!safetyEnabled"
+          type="button"
+          class="safety-primary"
+          (click)="enableSafety()"
+          [disabled]="safetyBusy"
+        >
+          {{ safetyBusy ? 'Enabling…' : 'Enable safety monitor' }}
+        </button>
+
+        <!-- If ON: show Disable -->
+        <button
+          *ngIf="safetyEnabled"
+          type="button"
+          class="safety-disable"
+          (click)="disableSafety()"
+        >
+          Disable safety monitor
+        </button>
+
+        <button type="button" class="safety-close" (click)="closeSafety()">
+          Close
+        </button>
+      </div>
+
+      <div class="safety-error" *ngIf="safetyError">
+        {{ safetyError }}
+      </div>
+    </div>
+  </div>
+
+</div>

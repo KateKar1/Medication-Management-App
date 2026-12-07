@@ -1,0 +1,102 @@
+:host {
+  font-family: 'ABeeZee', sans-serif;
+}
+
+/* PAGE */
+.wizard-page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+
+/* HEADER */
+.wizard-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: #146C82;
+  cursor: pointer;
+}
+
+.wizard-header h1 {
+  font-size: 26px;
+  font-weight: 500;
+  color: #146C82;
+  margin: 0;
+}
+
+/* CONTENT */
+.wizard-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  align-items: center;
+}
+
+/* DAY OPTIONS */
+.days-options {
+  display: flex;
+  gap: 12px;
+}
+
+.days-options button {
+  padding: 12px 20px;
+  border-radius: 22px;
+  border: none;
+  background: #EAFBFF;
+  color: #146C82;
+  font-size: 16px;
+}
+
+.days-options button.active {
+  background: #146C82;
+  color: white;
+}
+
+/* CUSTOM DAYS */
+.custom-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.custom-days button {
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: none;
+  background: #F3F4F4;
+  color: #146C82;
+}
+
+.custom-days button.active {
+  background: #146C82;
+  color: white;
+}
+
+/* NEXT BUTTON */
+.next-btn {
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto 10px;
+
+  background: #146C82;
+  color: white;
+  border: none;
+
+  font-size: 18px;
+  padding: 16px;
+  border-radius: 30px;
+
+  cursor: pointer;
+}

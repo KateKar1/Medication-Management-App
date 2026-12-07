@@ -1,0 +1,95 @@
+<div class="wizard-page">
+
+  <!-- HEADER -->
+  <div class="wizard-header">
+    <button class="back-btn" (click)="goBack()">←</button>
+    <h1>What time?</h1>
+  </div>
+
+  <div class="wizard-content">
+
+    <!-- REVIEW MODE -->
+    <ng-container *ngIf="activeIndex === null">
+
+      <p class="label">Times per day</p>
+
+      <div class="custom-times-wrapper">
+
+        <!-- COUNTER -->
+        <div class="counter">
+          <button (click)="decreaseTimes()">−</button>
+          <span>{{ timesPerDay }}</span>
+          <button (click)="increaseTimes()">+</button>
+        </div>
+
+        <!-- LIST OF TIMES -->
+        <div
+          class="time-row"
+          *ngFor="let time of reminderTimes; let i = index"
+          (click)="activeIndex = i">
+
+          <span>{{ formatTime(time.hour) }}:{{ formatTime(time.minute) }}
+</span>
+          <span class="chevron">›</span>
+        </div>
+
+      </div>
+
+    </ng-container>
+
+    <!-- EDIT MODE -->
+    <ng-container *ngIf="activeIndex !== null">
+
+      <div class="custom-times-wrapper">
+
+        <div class="time-picker-wrapper">
+
+          <div class="time-picker">
+
+            <!-- HOURS -->
+            <div
+              class="picker-column"
+              (scroll)="onScroll(activeIndex, 'hour', $event)">
+              <div
+                *ngFor="let h of hours"
+                class="picker-item"
+                [class.active]="reminderTimes[activeIndex].hour === h">
+                {{ formatTime(h) }}
+
+              </div>
+            </div>
+
+            <!-- MINUTES -->
+            <div
+              class="picker-column"
+              (scroll)="onScroll(activeIndex, 'minute', $event)">
+              <div
+                *ngFor="let m of minutes"
+                class="picker-item"
+                [class.active]="reminderTimes[activeIndex].minute === m">
+                {{ formatTime(m) }}
+
+              </div>
+            </div>
+
+          </div>
+
+          <button class="done-btn" (click)="finishEdit()">
+            Done
+          </button>
+
+
+        </div>
+
+      </div>
+
+    </ng-container>
+
+  </div>
+
+  <!-- NEXT -->
+  <button class="next-btn" (click)="saveAndNext()">
+    Next →
+  </button>
+
+</div>

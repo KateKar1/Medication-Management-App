@@ -1,0 +1,234 @@
+<div class="persona1-screen">
+  <!-- ========== TOP BAR ========== -->
+  <header class="top-bar">
+  
+    <div class="profile-block">
+      <div class="profilepic"></div>
+      <div class="heyuser">
+        Hey,<br />
+        Eleni Papadaki!
+      </div>
+    </div>
+
+    
+    <div class="time-day">
+      <div class="time">{{ currentTime }}</div>
+      <div class="day">{{ currentDayLabel }}</div>
+    </div>
+  </header>
+
+  <!-- ========== MAIN CONTENT AREA ========== -->
+  <main class="content-layout">
+
+    <!-- ===== LEFT PANEL – CURRENT DOSE ===== -->
+    <section class="left-panel" *ngIf="nextMedication as med; else noDoseLeft">
+
+      <p class="reminder">
+        Your Next dose is at {{ med.time }}!
+      </p>
+
+      <div class="dosemessage">
+        <span>{{ med.time }}</span>
+        <span>Upcoming medication</span>
+      </div>
+
+      <div class="dose">
+        <div class="pillcontainer">
+          <div class="pillinfo">
+            <span class="pillnumber">{{ med.pills }}</span>
+
+            <div class="pillgraphic">
+              <div class="pillgraphicshape"></div>
+            </div>
+          </div>
+
+          <div class="pillname">{{ med.name }}</div>
+        </div>
+
+        <div class="dose-actions">
+          <button
+            type="button"
+            class="dose-action postpone"
+            (click)="onPostponeClick()"
+          >
+            <div class="postponeicon"></div>
+          </button>
+
+          <button
+            type="button"
+            class="dose-action confirm"
+            (click)="onConfirm()"
+          >
+            <div class="confirmicon"></div>
+          </button>
+        </div>
+
+        <div class="dose-actions-labels">
+          <span class="postpone-label">Postpone</span>
+          <span class="confirm-label">Confirm</span>
+        </div>
+      </div>
+    </section>
+
+   
+    <ng-template #noDoseLeft>
+      <section class="left-panel">
+        <p class="reminder">
+          You have no more doses scheduled for today.
+        </p>
+      </section>
+    </ng-template>
+
+    <!-- ===== RIGHT PANEL – MEDICATION REPORT ===== -->
+    <section class="report-panel">
+      <div class="report-header">
+        <h2>Medication Report</h2>
+
+      
+        <div
+          class="contacts send-report-card"
+          (click)="openSendReportPanel()"
+        >
+          <p>send report<br />to contact</p>
+          <div class="contactsicon"></div>
+        </div>
+      </div>
+
+     
+      <div class="report-scroll">
+        <div class="report-content">
+          <ng-container *ngFor="let day of historyDays; let last = last">
+            <div class="report-day">
+              <h3>{{ day.displayDate }}</h3>
+
+              <div
+                class="report-row"
+                *ngFor="let row of day.entries"
+              >
+                <span class="report-time">
+                  {{ row.time }}
+                </span>
+                <span class="report-med">
+                  {{ row.medText }}
+                </span>
+                <span class="report-status">
+                  {{ row.statusText }}
+                </span>
+              </div>
+            </div>
+
+            <hr *ngIf="!last" />
+          </ng-container>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  
+  <button
+    class="back-button"
+    routerLink="/persona1"
+    aria-label="Go back"
+  ></button>
+
+  <!-- POSTPONE OVERLAY  -->
+  <div
+    class="postpone-overlay"
+    *ngIf="showPostponePanel"
+    (click)="closePostponePanel()"
+  >
+    <div
+      class="postpone-panel"
+      (click)="$event.stopPropagation()"
+    >
+      <p>Remind me again in:</p>
+
+      <div class="postpone-options">
+        <button type="button" (click)="postpone(5)">5 min</button>
+        <button type="button" (click)="postpone(15)">15 min</button>
+        <button type="button" (click)="postpone(20)">20 min</button>
+      </div>
+
+      <div class="postpone-footer">
+        <button
+          type="button"
+          class="miss-button"
+          (click)="miss()"
+        >
+          Miss medication
+        </button>
+        <button
+          type="button"
+          class="close-panel"
+          (click)="closePostponePanel()"
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEND REPORT OVERLAY (USES CONTACTS SERVICE) -->
+  <div
+    class="send-report-overlay"
+    *ngIf="showSendReportPanel"
+    (click)="closeSendReportPanel()"
+  >
+    <div
+      class="send-report-panel"
+      (click)="$event.stopPropagation()"
+    >
+      <h3>Send medical report to:</h3>
+
+      <div
+        class="send-contacts-list"
+        *ngIf="reportContacts.length; else noContacts"
+      >
+        <button
+          type="button"
+          class="send-contact-chip"
+          *ngFor="let c of reportContacts"
+          [ngClass]="{
+            'send-contact-chip--selected': c.id === selectedContactId
+          }"
+          (click)="selectReportContact(c)"
+        >
+          <span class="chip-name">{{ c.name }}</span>
+          <span class="chip-role" *ngIf="c.role">{{ c.role }}</span>
+          <span class="chip-type">
+            {{ c.type === 'care' ? 'Care circle' : 'Doctor' }}
+          </span>
+        </button>
+      </div>
+
+      <ng-template #noContacts>
+        <p class="send-hint">
+          You don’t have any care circle members or doctors yet.
+          Please add them from the Contacts page first.
+        </p>
+      </ng-template>
+
+      <div class="send-report-actions">
+        <button
+          type="button"
+          class="send-primary"
+          [disabled]="!selectedContactId"
+          (click)="confirmSendReport()"
+        >
+          Send report
+        </button>
+        <button
+          type="button"
+          class="send-secondary"
+          (click)="closeSendReportPanel()"
+        >
+          Cancel
+        </button>
+      </div>
+
+      <p class="send-last-message" *ngIf="lastSendMessage">
+        {{ lastSendMessage }}
+      </p>
+    </div>
+  </div>
+</div>

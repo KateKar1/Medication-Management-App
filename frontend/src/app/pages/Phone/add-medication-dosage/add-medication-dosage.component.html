@@ -1,0 +1,46 @@
+<div class="wizard-page">
+
+  <!-- HEADER -->
+  <div class="wizard-header">
+    <button class="back-btn" (click)="goBack()">←</button>
+    <h1>Dosage</h1>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="wizard-content">
+
+    <p class="label">Dosage</p>
+
+    <div class="dosage-row">
+      <input
+        type="number"
+        min="1"
+        [(ngModel)]="doseAmount">
+
+      <div class="unit-selector">
+        <button
+          *ngFor="let u of doseUnits"
+          [class.active]="doseUnit === u"
+          (click)="onDoseUnitChange(u)">
+          {{ u }}
+        </button>
+      </div>
+    </div>
+
+    <div class="note-chips">
+      <button
+        *ngFor="let n of notes"
+        [class.active]="selectedNote === n"
+        (click)="selectedNote = n">
+        {{ n }}
+      </button>
+    </div>
+
+  </div>
+
+  <!-- NEXT -->
+  <button class="next-btn" (click)="saveAndNext()">
+    Next →
+  </button>
+
+</div>

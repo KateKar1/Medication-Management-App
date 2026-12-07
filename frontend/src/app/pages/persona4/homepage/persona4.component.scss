@@ -1,0 +1,220 @@
+:host {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: #000000;
+}
+
+/* Outer watch rectangle */
+.watch-frame {
+  position: relative;
+  width: 208px;
+  height: 248px;
+  background: #090909;
+  border-radius: 32px;
+  overflow: hidden;
+}
+
+/* Watch container */
+.watch-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Scrollable date strip */
+/* Scrollable date strip */
+.date-strip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+
+  width: 100%;
+  /* remove horizontal padding – we’ll use flex spacers instead */
+  padding: 0;
+
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Hide scrollbars */
+.date-strip::-webkit-scrollbar {
+  display: none;
+}
+.date-strip {
+  scrollbar-width: none;
+}
+
+/* invisible spacers so first & last cards can be centered */
+.date-strip::before,
+.date-strip::after {
+  content: '';
+  flex: 0 0 calc(50% - 50px); 
+  /* 50px = half of the active card width (100px).
+     If you ever change the active card width, update this too. */
+}
+
+
+/* Hide scrollbars */
+.date-strip::-webkit-scrollbar {
+  display: none;
+}
+.date-strip {
+  scrollbar-width: none;
+}
+
+/* Shared Card Styles */
+.day-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px 8px;
+  background: #ffffff;
+  border-radius: 16px;
+  font-family: 'IBM Plex Mono', monospace;
+
+  flex: 0 0 auto;
+  scroll-snap-align: center;
+
+  transition:
+    width 0.25s ease,
+    height 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    opacity 0.25s ease,
+    border-radius 0.25s ease;
+}
+
+/* CENTER ACTIVE CARD */
+.day-card--active {
+  width: 100px;
+  height: 98px;
+
+  background: linear-gradient(180deg, #ffffff 0%, #f2f2f2 60%, #e5e5e5 100%);
+  border-radius: 18px;
+  border: 1px solid rgba(130, 133, 135, 0.6);
+
+  box-shadow:
+    0 0 20px rgba(0, 0, 0, 0.45),
+    0 0 40px rgba(0, 0, 0, 0.25);
+}
+
+/* Side Cards */
+.day-card--side {
+  width: 48px;
+  height: 64px;
+  border-radius: 12px;
+
+  border: 1px solid #dddddd;
+  background: #f7f7f7;
+  opacity: 0.7;
+
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Numbers */
+.day-number {
+  font-weight: 500;
+  font-size: 20px;
+  color: #040415;
+}
+
+.day-number--big {
+  font-size: 36px;
+}
+
+/* Labels */
+.day-label {
+  margin-top: 2px;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #cdCDD0;
+  text-transform: uppercase;
+}
+
+.day-label--active {
+  color: #828587;
+}
+
+/* Side dark fades */
+.watch-frame::before,
+.watch-frame::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 120px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+
+  background: linear-gradient(
+    270deg,
+    #090909 0%,
+    rgba(9, 9, 9, 0.8) 35%,
+    rgba(9, 9, 9, 0.65) 55%,
+    transparent 100%
+  
+  );
+  
+}
+
+.watch-frame::before {
+  right: -20px;
+}
+
+.watch-frame::after {
+  left: -20px;
+  transform: scaleX(-1);
+}
+
+.right-gradient::before,
+.right-gradient::after {
+  position:absolute;
+  top: 0;
+  content: '';
+  width: 120px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  /*make it stick to the right side of the watch frame*/
+  right: -20px;
+
+  background: linear-gradient(
+    270deg,
+    #090909 0%,
+    rgba(9, 9, 9, 0.6) 35%,
+    rgba(9, 9, 9, 0.45) 55%,
+    transparent 100%
+  
+  );
+}
+
+.right-gradient ::before{
+  left : -20px;
+}
+
+.right-gradient ::after{
+  right : -20px;
+  transform: scaleX(-1);
+}
+
+.day-card--yesterday {
+ 
+//make a bit darker than side cards
+  background: #969696;
+  border: 1px solid #969696;
+
+}

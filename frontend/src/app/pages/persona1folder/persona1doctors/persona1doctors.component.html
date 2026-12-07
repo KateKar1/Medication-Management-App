@@ -1,0 +1,277 @@
+<div class="persona1-screen">
+  <header class="top-bar">
+    <div class="profile-block">
+      <div class="profilepic"></div>
+      <div class="heyuser">
+        Hey,<br />
+        Eleni Papadaki!
+      </div>
+    </div>
+
+    <div class="time-day">
+      <div class="time">{{ currentTime }}</div>
+      <div class="day">{{ currentDayLabel }}</div>
+    </div>
+  </header>
+
+  <main class="doctor-page" *ngIf="doctor as d">
+    <section class="doctor-card">
+      <!-- HEADER -->
+      <div class="doctor-header">
+        <div class="doctor-avatar"></div>
+
+        <div class="doctor-header-text">
+          <h1 class="doctor-name">{{ d.name }}</h1>
+          <p class="doctor-specialty">{{ d.specialty }}</p>
+
+          
+          <p class="doctor-meta">
+            {{ d.meta || 'Your doctor • You can send your report, notes, or a voice message.' }}
+            </p>
+
+        </div>
+      </div>
+
+      <!-- ACTIONS -->
+      <section class="doctor-actions" aria-label="Send information to the doctor">
+        <h2 class="section-title">What would you like to send?</h2>
+
+        <div class="actions-row">
+          <button
+            class="action-pill action-pill--report"
+            type="button"
+            (click)="openSendReport()"
+          >
+            📄 Send my medication report
+          </button>
+
+          <button
+            class="action-pill action-pill--notes"
+            type="button"
+            (click)="openSendNotes()"
+            [disabled]="doctorNotes.length === 0"
+            title="You must have notes to send."
+          >
+            📝 Send notes to the doctor
+          </button>
+
+          <button
+            class="action-pill action-pill--schedule"
+            type="button"
+            (click)="openSchedule()"
+          >
+            📅 Schedule new appointment
+          </button>
+        </div>
+      </section>
+
+      <!-- STACKED LAYOUT: APPOINTMENTS THEN NOTES -->
+      <section class="stack">
+        <!-- APPOINTMENTS -->
+        <section class="doctor-appointment">
+          <h2 class="section-title">Next appointment</h2>
+
+          <div class="appointment-box">
+            <ng-container *ngIf="doctorAppointments.length > 0; else noAppts">
+              <div class="appointment-row" *ngFor="let ap of doctorAppointments">
+                <div class="appointment-left">
+                  <div class="appointment-date">{{ formatAppointment(ap.iso) }}</div>
+
+                  <div class="appointment-time">
+                    Please arrive 10 minutes early
+                  </div>
+
+                  <p class="appointment-place">
+                    {{ d.location || 'Location not set' }}
+                  </p>
+                </div>
+
+                <div class="appointment-right">
+                  <div class="appointment-status appointment-status--pending">
+                    <span class="status-dot status-dot--pending"></span>
+                    Waiting for doctor confirmation
+                  </div>
+
+                  <button type="button" class="cancel-appt" (click)="cancelAppointment(ap)">
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            </ng-container>
+
+            <ng-template #noAppts>
+              <div class="appointment-empty">Not scheduled</div>
+            </ng-template>
+          </div>
+        </section>
+
+        <!-- NOTES -->
+        <section class="doctor-notes">
+          <h2 class="section-title">Notes for this visit</h2>
+
+          <div class="notes-box">
+            <ng-container *ngIf="doctorNotes.length > 0; else noNotes">
+              <div class="note-row" *ngFor="let n of doctorNotes">
+                <div class="note-bullet">•</div>
+                <div class="note-text">{{ n.text }}</div>
+                <div class="note-time">{{ formatNoteTime(n.createdAt) }}</div>
+              </div>
+            </ng-container>
+
+            <ng-template #noNotes>
+              <div class="notes-empty">No notes yet. Use “Record a voice note”.</div>
+            </ng-template>
+          </div>
+
+          <button class="voice-note-btn" type="button" (click)="openVoiceNote()">
+            🎤 Record a voice note
+          </button>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  
+  <button class="back-button" type="button" (click)="goBack()" aria-label="Go back"></button>
+
+  <!-- MODAL OVERLAY -->
+  <div class="send-overlay" *ngIf="modalOpen" (click)="closeModal()">
+    <div class="send-modal" (click)="$event.stopPropagation()">
+     
+      <div class="send-header">
+        <div class="send-title">
+          <ng-container [ngSwitch]="modalKind">
+            <span *ngSwitchCase="'report'">Send medical report</span>
+            <span *ngSwitchCase="'notes'">Send notes</span>
+            <span *ngSwitchCase="'voice'">Record voice note</span>
+            <span *ngSwitchCase="'schedule'">Schedule new appointment</span>
+          </ng-container>
+        </div>
+      </div>
+
+      <!-- REPORT -->
+      <div *ngIf="modalKind === 'report'">
+        <p class="send-subtitle">
+          This will send your medication report to <strong>{{ doctor?.name }}</strong>.
+        </p>
+
+        <div class="send-actions">
+          <button type="button" class="send-primary" (click)="confirmSendReportToDoctor()">
+            Send report
+          </button>
+          <button type="button" class="send-secondary" (click)="closeModal()">
+            Close
+          </button>
+        </div>
+
+        <p class="send-last-message" *ngIf="statusMessage">{{ statusMessage }}</p>
+      </div>
+
+      <!-- NOTES -->
+      <div *ngIf="modalKind === 'notes'">
+        <p class="send-subtitle">
+          This will send the notes already in “Notes for this visit” to <strong>{{ doctor?.name }}</strong>,
+          then remove them from this page.
+        </p>
+
+        <div class="modal-notes-preview" *ngIf="doctorNotes.length > 0; else noNotesToSend">
+          <div class="modal-note" *ngFor="let n of doctorNotes">• {{ n.text }}</div>
+        </div>
+
+        <ng-template #noNotesToSend>
+          <p class="send-hint">There are no notes to send.</p>
+        </ng-template>
+
+        <div class="send-actions">
+          <button
+            type="button"
+            class="send-primary"
+            [disabled]="doctorNotes.length === 0"
+            (click)="confirmSendNotesToDoctor()"
+          >
+            Send notes
+          </button>
+          <button type="button" class="send-secondary" (click)="closeModal()">
+            Close
+          </button>
+        </div>
+
+        <p class="send-last-message" *ngIf="statusMessage">{{ statusMessage }}</p>
+      </div>
+
+      <!-- VOICE: speech-to-text -> add note -->
+      <div *ngIf="modalKind === 'voice'">
+        <p class="send-subtitle">
+          Speak clearly. When you stop, you can add the transcript as a new note.
+        </p>
+
+        <div class="voice-box">
+          <div class="voice-row">
+            <div class="voice-status" [class.voice-status--recording]="isListening">
+              {{ isListening ? 'Listening…' : 'Not listening' }}
+            </div>
+            <div class="voice-timer">{{ formatTimer(listenSeconds) }}</div>
+          </div>
+
+          <div class="voice-transcript">
+            <div class="voice-transcript-title">Transcript</div>
+            <div class="voice-transcript-body">{{ transcriptText || '—' }}</div>
+          </div>
+
+          <div class="voice-controls">
+            <button type="button" class="send-secondary" *ngIf="!isListening" (click)="startListening()">
+              Start
+            </button>
+
+            <button type="button" class="send-secondary" *ngIf="isListening" (click)="stopListening()">
+              Stop
+            </button>
+
+            <button
+              type="button"
+              class="send-secondary"
+              [disabled]="!transcriptText.trim()"
+              (click)="saveTranscriptAsNote()"
+            >
+              Add to notes
+            </button>
+          </div>
+
+          <p class="send-hint" *ngIf="speechError">{{ speechError }}</p>
+        </div>
+
+        <div class="send-actions">
+          <button type="button" class="send-secondary" (click)="closeModal()">
+            Close
+          </button>
+        </div>
+      </div>
+
+      <!-- SCHEDULE: scrollable list -->
+      <div *ngIf="modalKind === 'schedule'">
+        <p class="send-subtitle">
+          Select an available time slot for <strong>{{ doctor?.name }}</strong>.
+        </p>
+
+        <div class="slots-box" *ngIf="availableSlots.length > 0; else noSlots">
+          <button type="button" class="slot-row" *ngFor="let s of availableSlots" (click)="scheduleSlot(s)">
+            <div class="slot-date">{{ formatAppointment(s) }}</div>
+            <div class="slot-sub">Request appointment</div>
+          </button>
+        </div>
+
+        <ng-template #noSlots>
+          <p class="send-hint">No available hours right now.</p>
+        </ng-template>
+
+        <div class="send-actions">
+          <button type="button" class="send-secondary" (click)="closeModal()">
+            Close
+          </button>
+        </div>
+
+        <p class="send-last-message" *ngIf="statusMessage">{{ statusMessage }}</p>
+      </div>
+    </div>
+  </div>
+</div>

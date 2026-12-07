@@ -1,0 +1,42 @@
+<div class="wizard-page">
+
+  <!-- SIMPLE HEADER -->
+  <div class="wizard-header">
+    <button class="back-btn" (click)="goBack()">←</button>
+    <h1>Which days?</h1>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="wizard-content">
+
+    <div class="days-options">
+      <button
+        [class.active]="daysOption === 'everyday'"
+        (click)="setDays('everyday')">
+        Every day
+      </button>
+
+      <button
+        [class.active]="daysOption === 'custom'"
+        (click)="setDays('custom')">
+        Custom
+      </button>
+    </div>
+
+    <div class="custom-days" *ngIf="daysOption === 'custom'">
+      <button
+        *ngFor="let d of weekDays"
+        [class.active]="selectedDays.includes(d)"
+        (click)="toggleDay(d)">
+        {{ d }}
+      </button>
+    </div>
+
+  </div>
+
+  <!-- NEXT -->
+  <button class="next-btn" (click)="goNext()">
+    Next →
+  </button>
+
+</div>

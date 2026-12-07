@@ -1,0 +1,209 @@
+<div class="persona1-screen">
+  <!-- TOP BAR -->
+  <header class="top-bar">
+    <div class="profile-block">
+      <div class="profilepic"></div>
+      <div class="heyuser">
+        Hey,<br />
+        Eleni Papadaki!
+      </div>
+    </div>
+
+    <div class="time-day">
+      <div class="time">{{ currentTime }}</div>
+      <div class="day">{{ currentDayLabel }}</div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="pharmacy-page" *ngIf="pharmacy as p">
+    <section class="pharmacy-card">
+      <div class="pharmacy-header">
+        <div
+          class="pharmacy-avatar"
+          [style.background-image]="p.avatarUrl ? 'url(' + p.avatarUrl + ')' : 'url(/assets/icons/pharmacy.png)'"
+        ></div>
+
+        <div class="pharmacy-header-text">
+          <h1 class="pharmacy-name">{{ p.name }}</h1>
+          <p class="pharmacy-type">{{ p.type || 'Local pharmacy' }}</p>
+          <p class="pharmacy-meta">
+            {{ p.meta || 'Helps you refill prescriptions & prepares medication packs' }}
+          </p>
+        </div>
+
+        <button class="remove-pharmacy-btn" type="button" (click)="removeThisPharmacy()">
+          Remove pharmacy
+        </button>
+      </div>
+
+      <button class="action-pill action-pill--refill" type="button" (click)="openRefill()">
+        📦 Request a medication refill
+      </button>
+
+      <section class="pharmacy-delivery">
+        <h2 class="section-title">Your refill status</h2>
+
+        <div class="status-scroll">
+          <div class="status-empty" *ngIf="refillHistory.length === 0">
+            No refill requests yet.
+          </div>
+
+          <div class="status-card" *ngFor="let r of refillHistory">
+            <div class="status-top">
+              <div class="status-title">Refill request sent</div>
+
+              <div class="status-pill status-pill--pending" *ngIf="r.status === 'pending'">
+                <span class="dot dot--pending"></span> Pending
+              </div>
+              <div class="status-pill status-pill--prepared" *ngIf="r.status === 'prepared'">
+                <span class="dot dot--prepared"></span> Prepared
+              </div>
+              <div class="status-pill status-pill--ready" *ngIf="r.status === 'ready'">
+                <span class="dot dot--ready"></span> Ready
+              </div>
+            </div>
+
+            <div class="status-meta">
+              {{ formatDate(r.createdAt) }}, {{ formatTime(r.createdAt) }} •
+              {{ r.mode === 'pickup' ? 'Pickup' : 'Delivery' }} •
+              {{ r.urgency === 'urgent' ? 'Urgent' : 'Normal' }}
+            </div>
+
+            <div class="status-line">
+              <strong>Pharmacy:</strong> {{ p.location || p.name }}
+            </div>
+
+            <div class="status-line">
+              <strong>Request:</strong> {{ requestSummary(r.items) }}
+            </div>
+
+            <div class="status-line" *ngIf="r.message">
+              <strong>Message:</strong> {{ r.message }}
+            </div>
+
+            <div class="status-actions" *ngIf="r.status === 'pending'">
+              <button class="cancel-refill-btn" type="button" (click)="cancelRefill(r)">
+                Cancel request
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <button class="back-button" type="button" (click)="goBack()" aria-label="Go back"></button>
+
+  <!-- REFILL MODAL -->
+  <div class="refill-overlay" *ngIf="refillOpen" (click)="closeRefill()">
+    <div class="refill-modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <div class="modal-title">Request a medication refill</div>
+        <button class="modal-close" type="button" (click)="closeRefill()">Close</button>
+      </div>
+
+      <p class="modal-subtitle">
+        Choose medicines, confirm pickup/delivery, optionally record a short message, then send.
+      </p>
+
+      <div class="modal-scroll">
+        <h3 class="step-title">Step 1 — Medicines</h3>
+
+        <div class="med-row" *ngFor="let m of refillMeds">
+          <button
+            type="button"
+            class="med-pick"
+            [class.med-pick--selected]="m.selected"
+            (click)="toggleMed(m)"
+            [attr.aria-pressed]="m.selected"
+          >
+            <span class="med-radio" aria-hidden="true"></span>
+
+            <span class="med-info">
+              <span class="med-title">{{ m.name }} {{ m.strength }}</span>
+              <span class="med-sub">
+                Daily dose: {{ m.dailyDose }} pills/day • Suggested: {{ m.suggested }} pills (30 days)
+              </span>
+            </span>
+          </button>
+
+          <div class="med-qty">
+            <button type="button" class="qty-btn" (click)="decQty(m)" [disabled]="m.qty <= 0">−</button>
+            <div class="qty-num">{{ m.qty }}</div>
+            <button type="button" class="qty-btn" (click)="incQty(m)">+</button>
+          </div>
+        </div>
+
+        <h3 class="step-title">Step 2 — Pickup or Delivery</h3>
+        <div class="seg-row">
+          <button
+            type="button"
+            class="seg-btn"
+            [class.seg-btn--active]="mode === 'pickup'"
+            (click)="setMode('pickup')"
+          >
+            Pickup
+          </button>
+          <button
+            type="button"
+            class="seg-btn"
+            [class.seg-btn--active]="mode === 'delivery'"
+            (click)="setMode('delivery')"
+          >
+            Delivery
+          </button>
+        </div>
+
+        <h3 class="step-title">Step 3 — Urgency</h3>
+        <div class="seg-row">
+          <button
+            type="button"
+            class="seg-btn"
+            [class.seg-btn--active]="urgency === 'normal'"
+            (click)="setUrgency('normal')"
+          >
+            Normal
+          </button>
+          <button
+            type="button"
+            class="seg-btn"
+            [class.seg-btn--active]="urgency === 'urgent'"
+            (click)="setUrgency('urgent')"
+          >
+            Urgent
+          </button>
+        </div>
+
+        <h3 class="step-title">Step 4 — Message to pharmacy (optional)</h3>
+        <div class="voice-box">
+          <div class="voice-top">
+            <div class="voice-state">
+              {{ isRecording ? 'Recording…' : 'Not recording' }}
+            </div>
+
+            <div class="voice-actions">
+              <button type="button" class="small-btn" *ngIf="!isRecording" (click)="startRecording()">Start</button>
+              <button type="button" class="small-btn" *ngIf="isRecording" (click)="stopRecording()">Stop</button>
+            </div>
+          </div>
+
+          <div class="voice-live" [class.voice-live--empty]="!liveTranscript">
+            {{ liveTranscript || 'Your message will appear here while you speak.' }}
+          </div>
+        </div>
+
+       
+        <div class="modal-footer">
+          <button type="button" class="primary" [disabled]="!canSend()" (click)="sendRefill()">
+            Send refill request
+          </button>
+        </div>
+
+        <div class="modal-msg" *ngIf="lastActionMessage">
+          {{ lastActionMessage }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

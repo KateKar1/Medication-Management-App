@@ -1,0 +1,429 @@
+* {
+  font-family: 'ABeeZee', sans-serif;
+  box-sizing: border-box;
+}
+
+/* main layout */
+.reports-page {
+  background: white;
+  height: 100vh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* top header */
+.top-header {
+  width: 100%;
+  height: 61px;
+  border-radius: 0 0 20px 20px;
+  background: linear-gradient(90deg, #83F2DA 0%, #2198B3 100%);
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-right: 15px;
+}
+
+/* dose list */
+.dose-list {
+  width: 85%;
+  margin: 12px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding-bottom: 6px;
+  &::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+  }
+
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.dose-item {
+  background: #f7fafa;
+  border-radius: 14px;
+  padding: 12px 14px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+/* left side */
+.dose-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dose-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #146C82;
+  margin: 0;
+}
+
+.dose-time {
+  font-size: 13px;
+  color: #7a9aa3;
+  margin: 0;
+}
+
+/* status badge */
+.dose-status {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  text-transform: capitalize;
+}
+
+.dose-status.missed {
+  background: #fdecea;
+  color: #e26a5a;
+}
+
+.dose-status.upcoming {
+  background: #e6f6fb;
+  color: #2198b3;
+}
+
+.report-tabs {
+  background: #EAFBFA;
+  border-radius: 20px;
+  padding: 4px;
+  width: fit-content;
+  margin: 12px auto;
+}
+.report-tabs button {
+  border: none;
+  background: transparent;
+  padding: 8px 16px;
+  border-radius: 16px;
+  font-size: 14px;
+  color: #146C82;
+}
+
+.report-tabs button.active {
+  background: #2DD5FF;
+  color: white;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+/* report content */
+.report-content {
+  flex: 1;
+  overflow-y: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  text-align: center;
+  padding: 5px 15px 0 15px;
+  padding: 5px 15px 90px 15px;
+}
+
+.report-content::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.report-section h2 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.report-section {
+  background: #fff;
+  border-radius: 22px;
+  padding: 18px 14px;
+  margin: 12px auto;
+  width: 90%;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+
+}
+
+
+.percent {
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+
+.summary {
+  margin-top: 2px;
+  font-size: 13px;
+  color: #666;
+}
+
+/* progress bar */
+.progress-box {
+  text-align: center;
+  margin: 8px auto 14px;
+}
+
+.progress-bar {
+  width: 80%;
+  height: 14px;
+  background: #D9D9D9;
+  border-radius: 10px;
+  margin: 0 auto;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #83F2DA 0%, #2198B3 100%);
+  border-radius: 10px;
+}
+
+/* daily table */
+.med-table {
+  width: 85%;
+  margin: 10px auto;
+  font-size: 14px;
+  color: #333;
+  border-radius: 10px;
+  background: #F3F4F4;
+  padding: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+.table-header span,
+.table-row span {
+  flex: 1;
+}
+
+.table-header span:nth-child(2),
+.table-row span:nth-child(2) {
+  text-align: center;
+}
+
+.table-header span:nth-child(3),
+.table-row span:nth-child(3) {
+  text-align: right;
+}
+
+.table-header,
+.table-row {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 0.8fr;
+  align-items: center;
+}
+
+
+.missed {
+  color: #E26A5A;
+  font-weight: 500;
+}
+
+
+.upcoming {
+  color: #2198B3;
+  font-weight: 500;
+}
+
+/* charts */
+.chart-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 10px auto;
+  width: 85%;
+}
+
+.chart-bar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  align-items: end;
+  height: 120px;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 6px;
+}
+
+.chart-bar div {
+  width: 100%;
+  background: linear-gradient(180deg, #83F2DA 0%, #2198B3 100%);
+  border-radius: 6px;
+  transition: height 0.4s ease;
+}
+
+.day-labels {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 14px;
+  color: #146C82;
+  width: 100%;
+}
+
+/* monthly chart */
+.monthly .chart-container {
+  width: 95%;
+  margin: 0 auto;
+}
+
+.monthly .chart-bar {
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+  height: 160px;
+  gap: 15px;
+}
+
+.monthly .day-labels {
+  grid-template-columns: repeat(4, 1fr);
+  font-size: 15px;
+  width: 100%;
+}
+
+/* bottom navigation */
+.bottom-nav {
+  width: 100%;
+  height: 61px;
+  background: linear-gradient(90deg, #7EEDD8 0%, #259CB5 100%);
+  box-shadow: 0 -6px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 20px 20px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 70px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+.nav-btn {
+  background: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+}
+
+.center-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 3px solid white;
+  background: white;
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* summary cards (weekly and monthly) */
+.summary-card {
+  width: 85%;
+  margin: 10px auto 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.summary-card.good {
+  background: #E8FBF6;
+}
+
+.summary-card.neutral {
+  background: #F0F7FA;
+}
+
+.summary-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #146C82;
+  margin: 0 0 4px;
+}
+
+.summary-text {
+  font-size: 13px;
+  color: #555;
+  margin: 0;
+}
+
+.section-title {
+  width: 85%;
+  margin: 12px auto 6px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.section-title.success {
+  color: #1BA784;
+}
+
+.section-title.danger {
+  color: #E26A5A;
+}
+
+.dose-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #F7FBFA;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+}
+
+.dose-item.success {
+  background: #EAFBF5;
+}
+
+.dose-name {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.dose-time {
+  font-size: 12px;
+  color: #6C9AA5;
+  margin: 2px 0 0;
+}
+
+.dose-status {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.dose-status.missed {
+  background: #FFECEA;
+  color: #E26A5A;
+}
+
+.dose-status.success {
+  background: #DDF5EC;
+  color: #1BA784;
+}
+
+.section-title.warning {
+  color: #C98A00;
+}
+
+.dose-item.warning {
+  background: #FFF7E6;
+}
+
+.dose-status.postponed {
+  background: #FFF1D6;
+  color: #C98A00;
+}
+
+
+

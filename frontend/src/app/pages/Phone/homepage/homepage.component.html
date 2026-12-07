@@ -1,0 +1,145 @@
+<div class="phone-frame">
+
+  <!-- HEADER -->
+  <div class="top-header">
+    <button class="reports-btn" routerLink="/reports">
+      <img src="assets/icons/report-icon.png">
+    </button>
+  </div>
+
+  <!-- USER HEADER -->
+  <div class="header-row">
+    <div class="left-section">
+      <div class="avatar">
+        <img src="assets/icons/cats.gif">
+      </div>
+      <div>
+        <p class="hey">hey,</p>
+        <p class="name">Maria!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+
+    <p class="today-title">Today</p>
+
+    <!-- CALENDAR -->
+    <div #calendarContainer class="calendar-container">
+      <div *ngFor="let week of weeks" class="week">
+        <div *ngFor="let day of week"
+             class="calendar-item"
+             [class.active]="day.fullDate === selectedDate"
+             (click)="selectDay(day)">
+          <div class="day-number">{{ day.date }}</div>
+          <div class="day-label">{{ day.label }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PILL CIRCLE -->
+    <div class="pill-circle"
+         [class.completed]="isCompleted"
+         [class.postponed]="isPostponing">
+
+      <div class="pill-bg"></div>
+
+      <ng-container *ngIf="!isCompleted; else completedState">
+        <div class="pill-1">
+          <img src="assets/icons/pill.svg">
+        </div>
+        <p class="pill-count">{{ takenCount }}/{{ totalCount }}</p>
+      </ng-container>
+
+      <ng-template #completedState>
+        <div class="done-icon">✓</div>
+        <p class="done-text">All done</p>
+      </ng-template>
+
+    </div>
+
+    <!-- MEDICATIONS -->
+    <div class="medications-wrapper" *ngIf="!isCompleted">
+
+      <div class="medications-list">
+
+        <div class="med-row-grid" *ngIf="visibleDoses.length">
+
+          <!-- CHECK -->
+          <button class="check-btn"
+                  (click)="onTakeClick(visibleDoses[activeDoseIndex])">
+            <img src="assets/icons/check.svg">
+          </button>
+
+          <!-- SCROLL -->
+          <div class="med-scroll"
+               #medScroll
+               (scroll)="onMedScroll($event)">
+
+            <div *ngFor="let dose of visibleDoses; let i = index"
+                 class="med-item"
+                 [class.active]="i === activeDoseIndex"
+                 [class.is-missed]="dose.status === 'missed'"
+                 [attr.data-index]="i">
+
+              <div class="med-center-box">
+                <span class="dose">1</span>
+                <img src="assets/icons/pill.svg" class="pill-img">
+                <span class="med-name">{{ dose.displayName }}</span>
+              </div>
+
+              <p class="med-time">
+
+                <span
+                  *ngIf="i === activeDoseIndex && dose.status === 'postponed'"
+                  class="label sub postponed">
+    Postponed
+  </span>
+
+                <span
+                  *ngIf="i === activeDoseIndex"
+                  class="label main"
+                  [ngClass]="{
+      'missed': dose.status === 'missed',
+      'pending': dose.status !== 'missed'
+    }">
+    {{ dose.status === 'missed' ? 'Missed' : 'Next' }}
+  </span>
+
+                {{ dose.time }}
+
+              </p>
+
+
+            </div>
+          </div>
+
+          <!-- POSTPONE -->
+          <button class="clock-btn"
+                  (click)="onPostponeClick(visibleDoses[activeDoseIndex])">
+            <img src="assets/icons/clock.svg">
+          </button>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="bottom-nav">
+    <button class="nav-btn" routerLink="/add-medication">
+      <img src="assets/icons/pillplus.svg">
+    </button>
+    <button class="nav-btn center-btn" routerLink="/homepage">
+      <img src="assets/icons/logo.svg">
+    </button>
+    <button class="nav-btn" routerLink="/emergency-contacts">
+      <img src="assets/icons/phone.svg">
+    </button>
+  </div>
+
+</div>

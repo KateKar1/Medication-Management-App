@@ -1,0 +1,127 @@
+<div class="watch-page">
+  <div
+    class="watch-frame"
+    [class.watch-frame--dim]="showActionSheet"
+  >
+    <!-- Vertical meds strip -->
+    <div
+      class="med-strip"
+      #medStrip
+      [class.med-strip--disabled]="showActionSheet"
+    >
+      <div
+        class="med-card"
+        *ngFor="let m of meds; let i = index"
+        [ngClass]="{
+          'med-card--active': i === activeIndex,
+          'med-card--past': i < pastCount,
+          'med-card--side': i !== activeIndex && i >= pastCount
+        }"
+        (touchstart)="onTouchStart($event, i)"
+        (touchmove)="onTouchMove($event, i)"
+        (touchend)="onTouchEnd($event, i)"
+        (pointerdown)="onPointerDown($event, i)"
+        (pointermove)="onPointerMove($event, i)"
+        (pointerup)="onPointerUp($event, i)"
+      >
+        <div
+          class="med-title"
+          [class.med-title--active]="i === activeIndex"
+        >
+          {{ m.name }}
+        </div>
+
+        <div
+          class="med-time"
+          [class.med-time--active]="i === activeIndex"
+        >
+          {{ m.time }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom gradient overlay -->
+    <div class="bottom-gradient"></div>
+
+    <!-- LEFT red (postpone) gradient -->
+    <div
+      class="side-gradient side-gradient--left"
+      [style.opacity]="
+        !showActionSheet && swipeDirection === 'left'
+          ? swipeProgress
+          : 0
+      "
+    ></div>
+
+    <!-- RIGHT blue (confirm) gradient -->
+    <div
+      class="side-gradient side-gradient--right"
+      [style.opacity]="
+        !showActionSheet && swipeDirection === 'right'
+          ? swipeProgress
+          : 0
+      "
+    ></div>
+
+    <!-- Full-screen action sheet -->
+    <div
+      class="action-sheet"
+      *ngIf="showActionSheet && actionIndex !== null"
+    >
+      <div class="action-sheet__card">
+        <div class="action-sheet__header">
+          <div class="action-sheet__label">POSTPONE DOSE</div>
+          <div class="action-sheet__sub">
+            {{ meds[actionIndex].name }} · {{ meds[actionIndex].time }}
+          </div>
+        </div>
+
+        <div class="action-sheet__time-row">
+          <button
+            class="time-arrow"
+            (click)="decreasePostpone()"
+            [disabled]="selectedPostponeIndex === 0"
+          >
+            –
+          </button>
+
+          <div class="time-display">
+            {{ selectedPostponeMinutes }} min
+          </div>
+
+          <button
+            class="time-arrow"
+            (click)="increasePostpone()"
+            [disabled]="
+              selectedPostponeIndex === postponeOptions.length - 1
+            "
+          >
+            +
+          </button>
+        </div>
+
+        <button
+          class="action-sheet__primary"
+          (click)="confirmPostpone()"
+        >
+          REMIND ME IN {{ selectedPostponeMinutes }} MIN
+        </button>
+
+        <button
+          class="action-sheet__secondary"
+          (click)="skipDose()"
+        >
+          SKIP THIS DOSE
+        </button>
+      </div>
+    </div>
+
+    <!-- All done message -->
+    <div class="all-done" *ngIf="showAllDoneMessage">
+      <div class="all-done__title">All set for today</div>
+      <div class="all-done__subtitle">
+        One less thing to worry about.
+      </div>
+    </div>
+  </div>
+</div>
